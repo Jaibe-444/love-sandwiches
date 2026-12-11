@@ -43,6 +43,8 @@ def validate_data(values):
             raise ValueError(
                 f"Exactly 6 values required, you provided {len(values)}"
             )
+        if any(int(v) < 0 for v in values):
+            raise ValueError("Sales figures cannot be negative")
     except ValueError as e:
         print(f"Invalid data: {e}, please try again.\n")
         return False
@@ -122,5 +124,6 @@ def main():
     print(stock_data)
 
 
-print("Welcome to Love Sandwiches Data Automation")
-main()
+if __name__ == "__main__":
+    print("Welcome to Love Sandwiches Data Automation")
+    main()
